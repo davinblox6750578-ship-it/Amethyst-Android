@@ -2,4 +2,9 @@
 <resources>
     <string name="ninja_title" translatable="false">Ninja Launcher</string>
     <string name="ninja_hint" translatable="false">Escolha a versão e toque em Jogar</string>
+    <string name="ninja_launcher_name" translatable="false">Ninja Launcher</string>
+    <string name="ninja_launcher_subtitle" translatable="false">Android 0.1</string>
+    <string name="ninja_nav_play" translatable="false">Jogar</string>
+    <string name="ninja_nav_mods" translatable="false">Mods</string>
+    <string name="ninja_nav_settings" translatable="false">Configurações</string>
 </resources>

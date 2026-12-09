@@ -39,6 +39,7 @@ import net.kdt.pojavlaunch.extra.ExtraListener;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
+import net.kdt.pojavlaunch.fragments.SearchModFragment;
 import net.kdt.pojavlaunch.lifecycle.ContextAwareDoneListener;
 import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
 import net.kdt.pojavlaunch.modloaders.LWJGL3ifyUtils;
@@ -129,6 +130,9 @@ public class LauncherActivity extends BaseActivity {
     private mcAccountSpinner mAccountSpinner;
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
+    private View mNavPlay;
+    private View mNavMods;
+    private View mNavSettings;
     private ProgressLayout mProgressLayout;
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
@@ -140,6 +144,9 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            mNavPlay.setSelected(f instanceof MainMenuFragment);
+            mNavMods.setSelected(f instanceof SearchModFragment);
+            mNavSettings.setSelected(f instanceof LauncherPreferenceFragment);
         }
     };
 
@@ -332,6 +339,19 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
         mSettingsButton.setOnClickListener(mSettingButtonListener);
+        mNavPlay.setOnClickListener(v -> Tools.backToMainMenu(this));
+        mNavMods.setOnClickListener(v -> {
+            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+            if (!(current instanceof SearchModFragment)) {
+                Tools.swapFragment(this, SearchModFragment.class, SearchModFragment.TAG, null);
+            }
+        });
+        mNavSettings.setOnClickListener(v -> {
+            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+            if (!(current instanceof LauncherPreferenceFragment)) {
+                Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            }
+        });
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -367,6 +387,12 @@ public class LauncherActivity extends BaseActivity {
     protected void onStart() {
         super.onStart();
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(mFragmentCallbackListener, true);
+        Fragment activeFragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+        if (activeFragment != null) {
+            mNavPlay.setSelected(activeFragment instanceof MainMenuFragment);
+            mNavMods.setSelected(activeFragment instanceof SearchModFragment);
+            mNavSettings.setSelected(activeFragment instanceof LauncherPreferenceFragment);
+        }
     }
 
     @Override
@@ -486,6 +512,9 @@ public class LauncherActivity extends BaseActivity {
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
         mSettingsButton = findViewById(R.id.setting_button);
+        mNavPlay = findViewById(R.id.ninja_nav_play);
+        mNavMods = findViewById(R.id.ninja_nav_mods);
+        mNavSettings = findViewById(R.id.ninja_nav_settings);
         mAccountSpinner = findViewById(R.id.account_spinner);
         mProgressLayout = findViewById(R.id.progress_layout);
     }
