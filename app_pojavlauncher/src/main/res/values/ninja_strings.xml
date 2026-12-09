@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ninja_title" translatable="false">Ninja Launcher</string>
+    <string name="ninja_hint" translatable="false">Escolha a versão e toque em Jogar</string>
+</resources>
